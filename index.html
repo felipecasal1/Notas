@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAMAF</title>
+</head>
+<body>
+    <div>
+        <h1>Notas 1er Parcial 9/02 - Calculo Algebraico y Logica & conjuntos</h1>
+    </div>
+    <div style="font-size: 1.2em;">DNI/CUIL/PAS (sin puntos)</div>
+    <button id="btnMostrar">buscar</button>
+    <input type="text" >
+
+     <h2 id="texto" style="display: none; font-size: 1.6;">Nota del 1er Parcial: <span id="nota"> </span> </h2>
+
+</body>
+
+<script>
+    const btn = document.getElementById("btnMostrar");
+    const texto = document.getElementById("texto");
+     const notaSpan = document.getElementById("nota");
+
+    btn.addEventListener("click", () => {
+        const notaFinal = randomNota();
+      texto.style.display = "block"; // muestra el texto
+      notaSpan.textContent = notaFinal +"/100 - " + notaFinal +"%" ;
+    });
+
+    function randomNota(){
+        nota = Math.random()
+        notaFinal = nota*100
+        notaFinal2 = Math.trunc(notaFinal)
+        console.log(notaFinal2)
+        return notaFinal2;
+    }
+    randomNota()
+  </script>
+</html>
